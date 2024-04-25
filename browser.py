@@ -42,7 +42,7 @@ def get_products(driver, url):
     this fucntion is for extracting the products name and url from a page of categorys ,
     so you need to put a valid url of category"""
 
-    js = """
+    js = '''
     divs = document.getElementsByClassName("product-card__info")
     var data = {}
     Array.from(divs).forEach( div => {
