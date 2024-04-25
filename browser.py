@@ -39,7 +39,9 @@ def addCookies(driver , path=None  ):
 def get_products(driver , url):
     '''
     this fucntion is for extracting the products name and url from a page of categorys ,
-    so you need to put a valid url of category'''
+    so you need to put a valid url of category
+    return {title : url}
+    '''
     
     js = '''
     divs = document.getElementsByClassName("product-card__info")
@@ -53,5 +55,13 @@ def get_products(driver , url):
     driver.get(url)
     # time.sleep(2)
     products = driver.execute_script(js)
+    
     return products
-print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
+def get_reviews(driver , url):
+    driver.get(url)
+    js_last_page = """ return document.querySelector("#reviews > div.nested-ajax-loading > div:nth-child(28) > ul > li:nth-child(8) > a").href ;"""
+    js =""" """
+    reviews  =  driver.execute_script(js)
+    return 
+
+# print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
