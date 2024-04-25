@@ -51,7 +51,15 @@ def get_products(driver, url):
         data[title] = link
     })
     return data ; '''
+    js_last_index = '''return document.getElementsByClassName("pagination__named-link js-log-click pjax")[1].href ; '''
+
     driver.get(url)
+    last_index = driver.execute_script(js_last_index)
+    last_index = int(str(last_index).replace("#product-list" , "").split("page=")[-1])
+    print(last_index)
+    for i in range(2 , last_index):
+        data = driver.get(url+f"?page={i}")
+
     # time.sleep(2)
     products = driver.execute_script(js)
     return products
