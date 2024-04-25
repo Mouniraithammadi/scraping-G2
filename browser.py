@@ -52,7 +52,11 @@ def get_products(driver , url):
         data[title] = link
     })
     return data ; '''
-    driver.get(url)
+    js_last_index = """return document.getElementsByClassName("pagination__named-link js-log-click pjax")[1].href"""
+    last_index= driver.execute_script(js_last_index)
+    last_index = int(str(last_index).split("#")[0].split("page=")[-1])
+    for i in range(1 , last_index):
+        driver.get(url+f"?page={i}")
     # time.sleep(2)
     products = driver.execute_script(js)
     
@@ -60,6 +64,9 @@ def get_products(driver , url):
 def get_reviews(driver , url):
     driver.get(url)
     js_last_page = """ return document.querySelector("#reviews > div.nested-ajax-loading > div:nth-child(28) > ul > li:nth-child(8) > a").href ;"""
+    last_index  =  driver.execute_script(js_last_page)
+    last_index = int(str(last_index).split("page=")[-1])
+    print(last_index)
     js =""" """
     reviews  =  driver.execute_script(js)
     return 
