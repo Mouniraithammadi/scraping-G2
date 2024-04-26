@@ -29,7 +29,7 @@ def addCookies(driver, path=None):
     """
     this function is for loading cookies into a driver to skip captcha or cloudflare ...."""
 
-    driver.get("https://www.g2.com/products/notion/reviews?page=3")
+    driver.get("https://www.g2.com")
     # print(driver.title)
     if path is None:
         cookies = loadCookies(path="cookies.json")
@@ -46,12 +46,12 @@ def addCookies(driver, path=None):
                     return None
     return driver
 
-driver = addCookies(Driver())
+# driver = addCookies(Driver())
 # driver = addCookies(driver=driver  )
 # driver.get("https://www.g2.com/products/notion/reviews?page=3")
 # t = input("::::")
 def get_products_url(  url):
-    global driver
+    # global driver
     driver.get(url)
     print(1)
     """
