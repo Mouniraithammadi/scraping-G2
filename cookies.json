@@ -1,7 +1,7 @@
 [
     {
         "domain": ".g2.com",
-        "expirationDate": 1729611619.421681,
+        "expirationDate": 1729683311.516914,
         "hostOnly": false,
         "httpOnly": false,
         "name": "datadome",
@@ -10,11 +10,11 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "h0kZ0XA5cOPkljacDmHAX8~TjnZKhKf8QLcVg3Eix__Tqj0E0OeCkecQ70HGvCjOjc33LBvVhKk_eJfGEXtJUEFPxscvuJgkiGQv7LhKSKS_lw4eJ~7pPQYem15HiPbx"
+        "value": "PDjmdpdLQN6tLjNaZpZdL2yZ1BSMkMfSO5H_QM1k9auTgyG_mIZt_BR~BgJcm~Ujxk5R67n8KRVN6RpbQl2QmSDK9OvahX6t9MQrF_33fRe5P4XHlof_qB~rOc2JjsjC"
     },
     {
         "domain": ".g2.com",
-        "expirationDate": 1729611619.724482,
+        "expirationDate": 1729683312.239834,
         "hostOnly": false,
         "httpOnly": true,
         "name": "sp",
@@ -23,7 +23,7 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "d7064057-b040-4b82-9e38-ff58a9a597d2"
+        "value": "dbdd494c-3e5b-43f9-89c0-8bdc9133726a"
     },
     {
         "domain": ".g2.com",
@@ -35,11 +35,11 @@
         "secure": true,
         "session": true,
         "storeId": null,
-        "value": "e5a0d024f94da33ed5e725c4491e96d0"
+        "value": "e8b42ddcae28c7f2cc9cc1ab3d9490ee"
     },
     {
         "domain": ".g2.com",
-        "expirationDate": 1714061255.164474,
+        "expirationDate": 1714133111.680451,
         "hostOnly": false,
         "httpOnly": true,
         "name": "__cf_bm",
@@ -48,11 +48,11 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "T6j8OQQuaMQnyo0_W0eCwnb_GGZ86GQYpW8A93zNscI-1714059455-1.0.1.1-UD8fCILGAPy69zwk2GWhh3ftd5p1HmbqT_lxaRj_oWOuupVXt4GM_OwZi9fDMZyadcEiBu31HWrLdt0BlH8uSQ"
+        "value": "ud4e2tfW1fHj00ABlxJi73kGonbcl30DaUGFgJjKTNk-1714131311-1.0.1.1-NDiMaqB9C_1HW23x0wC3epf4inYH2L0tl8g.nGWQDkj5t48wGtPgGiurpaPWe4IcigrQ6hkKZRI4_zzvMc7XQQ"
     },
     {
         "domain": "www.g2.com",
-        "expirationDate": 1714664419.421598,
+        "expirationDate": 1714736111.51677,
         "hostOnly": true,
         "httpOnly": false,
         "name": "AWSALBCORS",
@@ -61,23 +61,11 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "1qhPjW7fd2x6aELn9zt/c5F0H3d+O4xTwYQovzO15tkHmOwMKrQinWIKt+tgdwk+aME+r1kji7gNXI+v/HYyu65eLDxNhQmA3HjslKgixdyCwlSdT3KSv+0vek3Y"
+        "value": "4davIWZZBUuwi6palh1Qcp5Vhl/ukLFT69a0OsZ8SPgpWYcwzh8P8vmFi+iumqDt4nPW14eVUhU12btXddaYdeSnzobii/R0lHkzUDeTYp8zTwJMd+wemXnBHObp"
     },
     {
         "domain": ".g2.com",
-        "hostOnly": false,
-        "httpOnly": true,
-        "name": "_g2_identity",
-        "path": "/",
-        "sameSite": null,
-        "secure": true,
-        "session": true,
-        "storeId": null,
-        "value": "BAhJIh9haXRoYW1hZGltb3VuaXIzQGdtYWlsLmNvbQY6BkVU--5f6d9440547c36796d2dbaab25fb4df60d42bb71"
-    },
-    {
-        "domain": ".g2.com",
-        "expirationDate": 1714664419.46287,
+        "expirationDate": 1714736111.723525,
         "hostOnly": false,
         "httpOnly": false,
         "name": "_sp_id.6c8b",
@@ -86,11 +74,11 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "88287ddb-ccee-43bd-9cb1-7c65939b5885.1714059457.1.1714059619..56abba42-f58a-4520-a108-dddb8e6b3304..f58f11f6-2eeb-46d9-b5e4-e95862ae7298.1714059461274.21"
+        "value": "88287ddb-ccee-43bd-9cb1-7c65939b5885.1714062466.7.1714131312.1714097097.4ecc6564-72b5-49d7-8a07-41e229e724b2.08a9be21-8182-47f5-a5d7-1d8e97856a74.883843b8-e527-4b77-af0c-15054628a27c.1714129786878.16"
     },
     {
         "domain": ".g2.com",
-        "expirationDate": 1714061419,
+        "expirationDate": 1714133111,
         "hostOnly": false,
         "httpOnly": false,
         "name": "_sp_ses.6c8b",
@@ -103,7 +91,7 @@
     },
     {
         "domain": "www.g2.com",
-        "expirationDate": 1714061418.996814,
+        "expirationDate": 1714133111.516824,
         "hostOnly": true,
         "httpOnly": false,
         "name": "amplitude_session",
@@ -112,11 +100,11 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "1714059454015"
+        "value": "1714129788098"
     },
     {
         "domain": ".g2.com",
-        "expirationDate": 1729611461.51155,
+        "expirationDate": 1729649094.866222,
         "hostOnly": false,
         "httpOnly": true,
         "name": "cf_clearance",
@@ -125,7 +113,7 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "gP5RPVsifY51cMKwZbC4VWlUmLtRG1VxdF4J4.9Pulg-1714059461-1.0.1.1-4WR104UZh9jyzy8jUJUkK37BtV5E_UBaNoKyj.ejJY8tI5oWLjzR1k5034FGwu9Db4rqt.kEAKMzpWOKdLdsKQ"
+        "value": "PS7WA9HpXZIErnOZmhbjC5MoyZQBZvG7oVuyIhXoXpk-1714097094-1.0.1.1-zTzIX1r6CcF_SvOyEcP1kykZqgUJmFgvAUe4QyBpY_qYgBDS71atRleTWz4Uwd6GPi82pgRB42GCA.q2UKTmcA"
     },
     {
         "domain": "www.g2.com",
@@ -137,18 +125,6 @@
         "secure": true,
         "session": true,
         "storeId": null,
-        "value": "3fab067c-ebff-4ed9-b6fb-c77fbb65207f"
-    },
-    {
-        "domain": ".g2.com",
-        "hostOnly": false,
-        "httpOnly": true,
-        "name": "user_credentials",
-        "path": "/",
-        "sameSite": null,
-        "secure": true,
-        "session": true,
-        "storeId": null,
-        "value": "15840ae4d7f585ef6838d5c62ce0aa105282b5a4ce799830ceea13e98023259271b1db75bf3e97acb727f6962a7c525351d127e1720ac1a6af3d398a52267430%3A%3A5059931"
+        "value": "a4ae10c8-efea-4872-87d2-22126e9e9334"
     }
 ]

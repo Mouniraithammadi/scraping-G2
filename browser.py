@@ -34,7 +34,7 @@ def addCookies(driver, path=None):
     """
     this function is for loading cookies into a driver to skip captcha or cloudflare ...."""
 
-    driver.get("https://www.g2.com/products/notion/reviews?page=3")
+    driver.get("https://www.g2.com")
     # print(driver.title)
     if path is None:
         cookies = loadCookies(path="cookies.json")
@@ -51,6 +51,7 @@ def addCookies(driver, path=None):
                     return None
     return driver
 
+<<<<<<< HEAD
 
 # driver = addCookies(Driver())
 options.add_argument("--disable-blink-features=AutomationControlled")
@@ -67,15 +68,23 @@ stealth(
     renderer="Intel Iris OpenGL Engine",
     fix_hairline=True,
 )
+=======
+# driver = addCookies(Driver())
+>>>>>>> ac0201ae81ee11fa9e8dea389e63df0b544c234b
 # driver = addCookies(driver=driver  )
 # driver.get("https://www.g2.com/products/notion/reviews?page=3")
 
 
 # t = input("::::")
+<<<<<<< HEAD
 def get_products_url(url):
     global driver
     if driver is None:
         return None
+=======
+def get_products_url(  url):
+    # global driver
+>>>>>>> ac0201ae81ee11fa9e8dea389e63df0b544c234b
     driver.get(url)
     time.sleep(5)
     print(1)
