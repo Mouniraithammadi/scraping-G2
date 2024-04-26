@@ -20,23 +20,10 @@ headers = {
     "User-Agent": user_agent # Example user agent header
 }
 
-<<<<<<< HEAD
-=======
-# Create a Cloudscraper instance
->>>>>>> ac0201ae81ee11fa9e8dea389e63df0b544c234b
+
 scraper = create_scraper()
 
-<<<<<<< HEAD
-print(response)
 
-if response.status_code == 200:
-    content = response.text
-    open("test.html", "w").write(content)
-    print(content)
-else:
-    print(0)
-
-=======
 # Make a GET request with cookies
 url = "https://www.g2.com"
 response = scraper.get(url, cookies=cookies)
@@ -44,4 +31,3 @@ response = scraper.get(url, cookies=cookies)
 if response.status_code == 200:
     content = response.text
     print(content)
->>>>>>> ac0201ae81ee11fa9e8dea389e63df0b544c234b
