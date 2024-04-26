@@ -123,7 +123,7 @@ def get_reviews(driver, url):
     js_last_page = """ return document.querySelector("#reviews > div.nested-ajax-loading > div:nth-child(28) > ul > li:nth-child(8) > a").href ;"""
     js = """ """
     reviews = driver.execute_script(js)
-    return
+    return None #still working on it
 
     # print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
 
