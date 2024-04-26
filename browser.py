@@ -3,7 +3,12 @@ import json
 
 driver = webdriver.Chrome()
 
-
+def insert(data_type ,data):
+    if data_type in ["product" , "review"]:
+        with open(f"{data_type}_urls.jsonl" , "a") as f:
+            f.write(json.dumps(data))
+            f.write("\n")
+        return data
 def loadCookies(text=None, path=None):
     if text:
         return json.loads(text)
@@ -58,7 +63,13 @@ def get_products(driver, url):
     last_index = int(str(last_index).replace("#product-list" , "").split("page=")[-1])
     print(last_index)
     for i in range(2 , last_index):
-        data = driver.get(url+f"?page={i}")
+        try:
+            driver.get(url+f"?page={i}")
+            data = driver.execute_script(js)
+            # todo,  insert function must be integrated
+            insert("product", data)
+        except Exception as e:
+            print(f"error.... \nurl :  {url}?page={i}\n {e}")
 
     # time.sleep(2)
     products = driver.execute_script(js)
