@@ -1,10 +1,14 @@
-from selenium import webdriver
-# from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.options import Options
+import undetected_chromedriver as webdriver
+from selenium_stealth import stealth
 import json
-# options = Options()
-# options.add_argument("--headless")
+import time
 
-
+options = Options()
+# options.add_argument("--headless=chrome")
+options.add_argument("start-maximized")
+options.add_experimental_option("excludeSwitches", ["enable-automation"])
+options.add_experimental_option("useAutomationExtension", False)
 
 
 def insert_product(data_type, data):
@@ -13,8 +17,9 @@ def insert_product(data_type, data):
         f.write("\n")
     return data
 
+
 def Driver():
-    return webdriver.Chrome()
+    return webdriver.Chrome(options=options)
 
 
 def loadCookies(text=None, path=None):
@@ -46,19 +51,39 @@ def addCookies(driver, path=None):
                     return None
     return driver
 
-driver = addCookies(Driver())
+
+# driver = addCookies(Driver())
+options.add_argument("--disable-blink-features=AutomationControlled")
+options.add_argument("start-maximized")
+# driver = webdriver.Chrome(options=options)
+driver = webdriver.Chrome(headless=True, use_subprocess=False)
+driver = addCookies(driver=driver, path="cookies.json")
+stealth(
+    driver,
+    languages=["en-US", "en"],
+    vendor="Google Inc.",
+    platform="Win32",
+    webgl_vendor="Intel Inc.",
+    renderer="Intel Iris OpenGL Engine",
+    fix_hairline=True,
+)
 # driver = addCookies(driver=driver  )
 # driver.get("https://www.g2.com/products/notion/reviews?page=3")
+
+
 # t = input("::::")
-def get_products_url(  url):
+def get_products_url(url):
     global driver
+    if driver is None:
+        return None
     driver.get(url)
+    time.sleep(5)
     print(1)
     """
     this fucntion is for extracting the products name and url from a page of categorys ,
     so you need to put a valid url of category"""
 
-    js = '''
+    js = """
     divs = document.getElementsByClassName("product-card__info")
     var data = {}
     Array.from(divs).forEach( div => {
@@ -66,9 +91,8 @@ def get_products_url(  url):
         link = div.getElementsByTagName("a")[0].href
         data[title] = link
     })
-    return data ; '''
-    js_last_index = '''return document.getElementsByClassName("pagination__named-link js-log-click pjax")[1].href ; '''
-
+    return data ; """
+    js_last_index = """return document.getElementsByClassName("pagination__named-link js-log-click pjax")[1].href ; """
 
     driver.save_screenshot("check2.png")
     print(2)
@@ -91,8 +115,6 @@ def get_products_url(  url):
     # time.sleep(2)
 
 
-
-
 def get_reviews(driver, url):
     driver.get(url)
     js_last_page = """ return document.querySelector("#reviews > div.nested-ajax-loading > div:nth-child(28) > ul > li:nth-child(8) > a").href ;"""
@@ -101,3 +123,13 @@ def get_reviews(driver, url):
     return
 
     # print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
+
+
+with open("./category.json") as f:
+    data = json.load(f)
+    print(data)
+    for url in data[0]["children"]:
+        print(url["url"])
+        print(get_products_url(url["url"]))
+        time.sleep(4)
+        # get_products_url(url)
