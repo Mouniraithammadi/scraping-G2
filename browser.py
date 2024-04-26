@@ -1,14 +1,22 @@
 from selenium import webdriver
+# from selenium.webdriver.chrome.options import Options
 import json
+# options = Options()
+# options.add_argument("--headless")
 
-driver = webdriver.Chrome()
 
-def insert(data_type ,data):
-    if data_type in ["product" , "review"]:
-        with open(f"{data_type}_urls.jsonl" , "a") as f:
-            f.write(json.dumps(data))
-            f.write("\n")
-        return data
+
+
+def insert_product(data_type, data):
+    with open(f"product_urls.jsonl", "a") as f:
+        f.write(json.dumps(data))
+        f.write("\n")
+    return data
+
+def Driver():
+    return webdriver.Chrome()
+
+
 def loadCookies(text=None, path=None):
     if text:
         return json.loads(text)
@@ -38,11 +46,14 @@ def addCookies(driver, path=None):
                     return None
     return driver
 
-
+driver = addCookies(Driver())
 # driver = addCookies(driver=driver  )
 # driver.get("https://www.g2.com/products/notion/reviews?page=3")
 # t = input("::::")
-def get_products(driver, url):
+def get_products_url(  url):
+    global driver
+    driver.get(url)
+    print(1)
     """
     this fucntion is for extracting the products name and url from a page of categorys ,
     so you need to put a valid url of category"""
@@ -58,27 +69,35 @@ def get_products(driver, url):
     return data ; '''
     js_last_index = '''return document.getElementsByClassName("pagination__named-link js-log-click pjax")[1].href ; '''
 
-    driver.get(url)
+
+    driver.save_screenshot("check2.png")
+    print(2)
     last_index = driver.execute_script(js_last_index)
-    last_index = int(str(last_index).replace("#product-list" , "").split("page=")[-1])
-    print(last_index)
-    for i in range(2 , last_index):
+    last_index = int(str(last_index).replace("#product-list", "").split("page=")[-1])
+    print(f"last index : {last_index}")
+    for i in range(1, last_index + 1):
         try:
-            driver.get(url+f"?page={i}")
+            driver.get(url + f"?page={i}")
             data = driver.execute_script(js)
             # todo,  insert function must be integrated
-            insert("product", data)
+            dt = []
+            for k, v in data.items():
+                dt.append({"title": k, "url": v, "cat_slug": url.split("/")[-1]})
+            insert_product("product", dt)
+            print(f'{url.split("/")[-1]} ==> {i}')
         except Exception as e:
             print(f"error.... \nurl :  {url}?page={i}\n {e}")
 
     # time.sleep(2)
-    products = driver.execute_script(js)
-    return products
-def get_reviews(driver , url):
+
+
+
+
+def get_reviews(driver, url):
     driver.get(url)
     js_last_page = """ return document.querySelector("#reviews > div.nested-ajax-loading > div:nth-child(28) > ul > li:nth-child(8) > a").href ;"""
-    js =""" """
-    reviews  =  driver.execute_script(js)
-    return 
+    js = """ """
+    reviews = driver.execute_script(js)
+    return
 
-# print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
+    # print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
