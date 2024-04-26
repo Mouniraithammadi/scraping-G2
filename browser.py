@@ -3,7 +3,12 @@ import json
 
 driver = webdriver.Chrome()
 
-
+def insert(data_type ,data):
+    if data_type in ["product" , "review"]:
+        with open(f"{data_type}_urls.jsonl" , "a") as f:
+            f.write(json.dumps(data))
+            f.write("\n")
+        return data
 def loadCookies(text=None, path=None):
     if text:
         return json.loads(text)
@@ -42,7 +47,7 @@ def get_products(driver, url):
     this fucntion is for extracting the products name and url from a page of categorys ,
     so you need to put a valid url of category"""
 
-    js = """
+    js = '''
     divs = document.getElementsByClassName("product-card__info")
     var data = {}
     Array.from(divs).forEach( div => {
@@ -50,15 +55,30 @@ def get_products(driver, url):
         link = div.getElementsByTagName("a")[0].href
         data[title] = link
     })
-    return data ; """
+    return data ; '''
+    js_last_index = '''return document.getElementsByClassName("pagination__named-link js-log-click pjax")[1].href ; '''
+
     driver.get(url)
+    last_index = driver.execute_script(js_last_index)
+    last_index = int(str(last_index).replace("#product-list" , "").split("page=")[-1])
+    print(last_index)
+    for i in range(2 , last_index):
+        try:
+            driver.get(url+f"?page={i}")
+            data = driver.execute_script(js)
+            # todo,  insert function must be integrated
+            insert("product", data)
+        except Exception as e:
+            print(f"error.... \nurl :  {url}?page={i}\n {e}")
+
     # time.sleep(2)
     products = driver.execute_script(js)
     return products
+def get_reviews(driver , url):
+    driver.get(url)
+    js_last_page = """ return document.querySelector("#reviews > div.nested-ajax-loading > div:nth-child(28) > ul > li:nth-child(8) > a").href ;"""
+    js =""" """
+    reviews  =  driver.execute_script(js)
+    return 
 
-
-print(
-    get_products(
-        driver=addCookies(driver=driver), url="https://www.g2.com/categories/crm"
-    )
-)
+# print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
