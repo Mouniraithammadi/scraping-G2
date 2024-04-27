@@ -4,12 +4,6 @@ from selenium_stealth import stealth
 import json
 import time
 
-options = Options()
-# options.add_argument("--headless=chrome")
-options.add_argument("start-maximized")
-options.add_experimental_option("excludeSwitches", ["enable-automation"])
-options.add_experimental_option("useAutomationExtension", False)
-
 
 def insert_product(data_type, data):
     with open(f"{data_type}.jsonl", "a") as f:
@@ -19,7 +13,24 @@ def insert_product(data_type, data):
 
 
 def Driver():
-    return webdriver.Chrome(options=options)
+    options = Options()
+    # your= can specify the path to your browser or your profile by doing this
+    # options.binary_location = r"C:\...."
+    options.add_argument("--headless=chrome")
+    options.add_argument("start-maximized")
+    options.add_experimental_option("excludeSwitches", ["enable-automation"])
+    options.add_experimental_option("useAutomationExtension", False)
+    driver = webdriver.Chrome(options=options)
+    stealth(
+        driver,
+        languages=["en-US", "en"],
+        vendor="Google Inc.",
+        platform="Win32",
+        webgl_vendor="Intel Inc.",
+        renderer="Intel Iris OpenGL Engine",
+        fix_hairline=True,
+    )
+    return driver
 
 
 def loadCookies(text=None, path=None):
@@ -52,23 +63,6 @@ def addCookies(driver, path=None):
     return driver
 
 
-
-# driver = addCookies(Driver())
-options.add_argument("--disable-blink-features=AutomationControlled")
-options.add_argument("start-maximized")
-# driver = webdriver.Chrome(options=options)
-driver = webdriver.Chrome(headless=True, use_subprocess=False)
-driver = addCookies(driver=driver, path="cookies.json")
-stealth(
-    driver,
-    languages=["en-US", "en"],
-    vendor="Google Inc.",
-    platform="Win32",
-    webgl_vendor="Intel Inc.",
-    renderer="Intel Iris OpenGL Engine",
-    fix_hairline=True,
-)
-
 # driver = addCookies(driver=driver  )
 # driver.get("https://www.g2.com/products/notion/reviews?page=3")
 
@@ -76,9 +70,8 @@ stealth(
 # t = input("::::")
 
 
-def insert_products_url(  url):
-    # global driver
-
+def insert_products_url(url):
+    global driver
     driver.get(url)
     time.sleep(5)
     print(1)
@@ -96,7 +89,6 @@ def insert_products_url(  url):
     })
     return data ; """
     js_last_index = """return document.getElementsByClassName("pagination__named-link js-log-click pjax")[1].href ; """
-
     driver.save_screenshot("check2.png")
     print(2)
     last_index = driver.execute_script(js_last_index)
@@ -115,8 +107,6 @@ def insert_products_url(  url):
         except Exception as e:
             print(f"error.... \nurl :  {url}?page={i}\n {e}")
 
-    # time.sleep(2)
-
 
 def insert_reviews(driver, url):
     driver.get(url)
@@ -129,7 +119,6 @@ def insert_reviews(driver, url):
                     data.push({"title":title , "text":text})
                 })
                 return data;"""
-
 
     last_index = driver.execute_script(js_last_page)
     last_index = int(str(last_index).split("page=")[-1])
@@ -147,15 +136,3 @@ def insert_reviews(driver, url):
         except Exception as e:
             print(f"error.... \nurl :  {url}?page={i}\n {e}")
     return True
-
-    # print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
-
-
-with open("./category.json") as f:
-    data = json.load(f)
-    print(data)
-    for url in data[0]["children"]:
-        print(url["url"])
-        print(insert_products_url(url["url"]))
-        time.sleep(4)
-        # get_products_url(url)
