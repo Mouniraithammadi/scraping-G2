@@ -12,7 +12,7 @@ options.add_experimental_option("useAutomationExtension", False)
 
 
 def insert_product(data_type, data):
-    with open(f"product_urls.jsonl", "a") as f:
+    with open(f"{data_type}.jsonl", "a") as f:
         f.write(json.dumps(data))
         f.write("\n")
     return data
@@ -76,7 +76,7 @@ stealth(
 # t = input("::::")
 
 
-def get_products_url(  url):
+def insert_products_url(  url):
     # global driver
 
     driver.get(url)
@@ -118,12 +118,35 @@ def get_products_url(  url):
     # time.sleep(2)
 
 
-def get_reviews(driver, url):
+def insert_reviews(driver, url):
     driver.get(url)
     js_last_page = """ return document.querySelector("#reviews > div.nested-ajax-loading > div:nth-child(28) > ul > li:nth-child(8) > a").href ;"""
-    js = """ """
-    reviews = driver.execute_script(js)
-    return None #still working on it
+    js = """    var divs = document.getElementsByClassName("paper__bd")
+                var data = []
+                Array.from(divs).forEach(function(div){
+                    title = div.getElementsByClassName("pjax")[0].content 
+                    text = div.getElementsByClassName("formatted-text")[0].content
+                    data.push({"title":title , "text":text})
+                })
+                return data;"""
+
+
+    last_index = driver.execute_script(js_last_page)
+    last_index = int(str(last_index).split("page=")[-1])
+    print(f"last index : {last_index}")
+    for i in range(1, last_index + 1):
+        try:
+            driver.get(url + f"?page={i}")
+            data = driver.execute_script(js)
+            # todo,  insert function must be integrated
+            dt = []
+            for div in data:
+                dt.append({"title": div.get("title"), "text": div.get("text")})
+            insert_product("reviews", dt)
+            print(f'{url.split("/")[-1]} ==> {i}')
+        except Exception as e:
+            print(f"error.... \nurl :  {url}?page={i}\n {e}")
+    return True
 
     # print(get_products(driver=addCookies(driver=driver  ) , url="https://www.g2.com/categories/crm"))
 
@@ -133,6 +156,6 @@ with open("./category.json") as f:
     print(data)
     for url in data[0]["children"]:
         print(url["url"])
-        print(get_products_url(url["url"]))
+        print(insert_products_url(url["url"]))
         time.sleep(4)
         # get_products_url(url)
