@@ -3,15 +3,11 @@
 # from selenium_stealth import stealth
 import json
 import time
-from files import check_slug , insert_product , progress , get_category
+from files import check_slug, insert_product, progress, get_category
 from browser_base import *
 
 
-
-
-
-def insert_products_url(driver,url , thread_name):
-    
+def insert_products_url(driver, url, thread_name):
     """
     this fucntion is for extracting the products name and url from a page of categorys ,
     so you need to put a valid url of category"""
@@ -44,39 +40,32 @@ def insert_products_url(driver,url , thread_name):
     last_index = int(str(last_index).replace("#product-list", "").split("page=")[-1])
     print(f"last index : {last_index}")
     for i in range(1, last_index + 1):
-        index_progres = {"category" : url , "index" : i}
+        index_progres = {"category": url, "index": i}
         try:
-            driver.goto(url + f"?page={i}" , wait_until="domcontentloaded")
-            time.sleep(1)
+            driver.goto(url + f"?page={i}", wait_until="domcontentloaded")
+            while driver.title == "Just a moment...":
+                # time.sleep(1)
+                # check_box = driver.locator('.ctp-checkbox-label input[type="checkbox"]')
+                # sleet(2)
+                # if check_box.exists():
+                #     check_box.check()
+                # time.sleep(5)
+                driver.refresh()
+            time.sleep(2)
             driver.evaluate(scrol)
             time.sleep(1)
             driver.evaluate(btns_open)
             time.sleep(1)
             data = driver.evaluate(js)
             print(data)
-            data  = data
+            data = data
             # todo,  insert function must be integrated
-            
-            insert_product("product_"+thread_name, data)
-            progress(thread_id=thread_name , index=index_progres)
+
+            insert_product("product_" + thread_name, data)
+            progress(thread_id=thread_name, index=index_progres)
             print(f'{url.split("/")[-1]} ==> {i}')
         except Exception as e:
             print(f"error.... \nurl :  {url}?page={i}\n {e}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 # def insert_products_url(url):
@@ -168,7 +157,6 @@ def insert_products_url(driver,url , thread_name):
 #     return driver
 
 
-
 # def addCookies(driver, path=None):
 #     """
 #     this function is for loading cookies into a driver to skip captcha or cloudflare ...."""
@@ -197,3 +185,4 @@ def insert_products_url(driver,url , thread_name):
 #     if path:
 #         with open(path, "r") as file:
 #             return json.load(file)
+
