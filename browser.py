@@ -2,26 +2,10 @@
 # import undetected_chromedriver as webdriver
 # from selenium_stealth import stealth
 import json
-import os.path
 import time
+from files import check_slug , insert_product
 
-def check_slug(slug: str):
-    slugs = list(open("slugs.txt" , "r").read().split("\n"))
-    if slug in slugs:
-        return True
-    else:
-        open("slugs.txt" , "a").write(slug+"\n")
-        return False
-def load_category():
-    p = "category.json"
-    assert os.path.exists(p)
-    with open(p, "r") as file:
-        return json.load(file)
-def insert_product(data_type, data):
-    with open(f"{data_type}.jsonl", "a") as f:
-        f.write(json.dumps(data))
-        f.write("\n")
-    return data
+
 
 
 
