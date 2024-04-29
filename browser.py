@@ -4,6 +4,7 @@
 import json
 import time
 from files import check_slug , insert_product
+from browser_base import *
 
 
 
