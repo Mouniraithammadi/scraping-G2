@@ -15,8 +15,25 @@ def check_slug(slug: str):
         return False
 
 def insert_product(data_type, data):
-    with open(f"{data_type}.jsonl", "a") as f:
+    if False == os.path.exists(f"outputs/{data_type}.jsonl"):
+        open(f"outputs/{data_type}.jsonl", "w").write("")
+    with open(f"outputs/{data_type}.jsonl", "a") as f:
         f.write(json.dumps(data))
         f.write("\n")
-    return data
+        
+        
+        
+        
+def progress(thread_id , index=None ):
+    progres = json.load(open("progress.json" , "r"))
+    if index is not None:
+        progres[thread_id] = index
+        json.dump( progres , open("progress.json" , "w"))
+        return index
+    else:
+        if thread_id in progres:
+            return progres[thread_id]
+        else:
+            return 0 
+            
 
