@@ -1,3 +1,4 @@
+from browser_base import create_profile
 from db.db import DB
 from db.utils import merge_databases
 
@@ -19,9 +20,10 @@ from db.utils import merge_databases
 #
 # print(test_db.get_all_products())
 # print(test_db.get_all_reviews())
-
-main_db = DB("main.db")  # main
-
-merge_databases("main.db", "./db/dbFiles")
-
-print(main_db.get_all_products())
+#
+# main_db = DB("main.db")  # main
+#
+# merge_databases("main.db", "./db/dbFiles")
+#
+# print(main_db.get_all_products())
+create_profile()
