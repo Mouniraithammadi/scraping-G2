@@ -14,7 +14,7 @@ def start_logined_page():
     # print("page = context.new_page()")
     page = context.pages[0]
     page.goto("https://www.g2.com", timeout=60000)
-    time.sleep(30)
+    time.sleep(3)
     page.evaluate(f'document.querySelector("{LOGIN1}").click()')
     time.sleep(2)
     page.evaluate(f'document.querySelector("{LOGIN2}").click()')
@@ -30,39 +30,28 @@ def create_profile():
     page = context.pages[0]
     page.goto("https://www.g2.com", timeout=60000)
     input("Type anything when you finish the login via google : ")
-    driver.goto("https://www.g2.com/categories/crm")
-    context.close()
-    page.close()
 
+# if __name__ == "__main__":
+#     driver = start_logined_page()
+#     driver.goto("https://www.g2.com/categories/crm")
+#     scrol = "window.scrollTo(0, document.body.scrollHeight);"
+#     btns_open = """var btns = document.getElementsByClassName("js-truncate white-space-no-wrap link")
+#                 Array.from(btns).forEach(function(btn){btn.click()})"""
+#     js = """
+#         var divs = document.getElementsByClassName("product-card x-software-component-card")
+#         var arry = []
+#         Array.from(divs).forEach( div => {
+#             var data = {}
+#             data["title"] = div.getElementsByClassName("d-ib c-midnight-100 js-log-click")[0].text
+#             data["link"] = div.getElementsByTagName("a")[0].href
 
-if __name__ == "__main__":
-    driver = start_logined_page()
-    driver.goto("https://www.g2.com/categories/crm")
-    scrol = "window.scrollTo(0, document.body.scrollHeight);"
-    btns_open = """var btns = document.getElementsByClassName("js-truncate white-space-no-wrap link") 
-                Array.from(btns).forEach(function(btn){btn.click()})"""
-    js = """
-        var divs = document.getElementsByClassName("product-card x-software-component-card")
-        var arry = []
-        Array.from(divs).forEach( div => {
-            var data = {}
-            data["title"] = div.getElementsByClassName("d-ib c-midnight-100 js-log-click")[0].text
-            data["link"] = div.getElementsByTagName("a")[0].href
-            
-        // div.getElementsByClassName("js-truncate white-space-no-wrap link" )[0].click()
-            data["disc"] = div.getElementsByTagName("p")[0].textContent
-            data["scor"] = div.getElementsByClassName("d-f ai-c fw-w")[0].getElementsByClassName("fw-semibold")[0].textContent
-            data["review_count"] =div.getElementsByClassName("d-f ai-c fw-w")[0].getElementsByClassName("pl-4th")[0].textContent
-            arry.push(data)
-            // data["descrption"] = div.getElementsByClassName("product-listing__paragraph x-truncate-revealer-initialized" )[0].content
-            
-        })
-        arry"""
+#         // div.getElementsByClassName("js-truncate white-space-no-wrap link" )[0].click()
+#             data["disc"] = div.getElementsByTagName("p")[0].textContent
+#             data["scor"] = div.getElementsByClassName("d-f ai-c fw-w")[0].getElementsByClassName("fw-semibold")[0].textContent
+#             data["review_count"] =div.getElementsByClassName("d-f ai-c fw-w")[0].getElementsByClassName("pl-4th")[0].textContent
+#             arry.push(data)
+#             // data["descrption"] = div.getElementsByClassName("product-listing__paragraph x-truncate-revealer-initialized" )[0].content
 
-    # data = driver.evaluate(js)
-    time.sleep(3)
-    # print(data)
-    open("try.html", "w", encoding="utf-8").write(str(driver.content()))
-    # print(type(data))?
-    input("sdvf")
+#         })
+#         arry"""
 
