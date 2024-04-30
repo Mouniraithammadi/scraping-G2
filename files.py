@@ -25,10 +25,10 @@ def insert_product(data_type, data):
         
         
 def progress(thread_id , index=None ):
-    progres = json.load(open("progress.json" , "r"))
+    progres = json.load(open("progress.json" , "r" , encoding="utf-8"))
     if index is not None:
         progres[thread_id] = index
-        json.dump( progres , open("progress.json" , "w"))
+        json.dump( progres , open("progress.json" , "w" ,  encoding="utf-8"))
         return index
     else:
         if thread_id in progres:
