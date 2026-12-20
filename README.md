@@ -15,3 +15,11 @@ A Python project for discovering product links from G2 categories and storing pr
 - Use one permitted category for a trial. Compare the discovered URLs with that page and inspect the failure log.
 
 The main loop repeats continuously. Stop the process after the trial and inspect its checkpoint before starting another worker.
+
+## Reconcile category counts
+
+Before resuming, compare the saved thread ID with the last category in the output. A product can belong to multiple categories. Count distinct product URLs and category associations separately so a valid second association is not discarded as a duplicate.
+
+---
+
+**Topics** · [python](https://github.com/topics/python) · [playwright](https://github.com/topics/playwright) · [sqlite](https://github.com/topics/sqlite) · [data-engineering](https://github.com/topics/data-engineering) · [web-scraping](https://github.com/topics/web-scraping)

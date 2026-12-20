@@ -1,5 +1,10 @@
 import json
 
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
+
 from browser import get_category, start_logined_page, progress, insert_products_url
 
 driver = start_logined_page()
